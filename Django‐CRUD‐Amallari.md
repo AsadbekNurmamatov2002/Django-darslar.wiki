@@ -19,3 +19,92 @@ Django-darslar
 
 
 # Django-Email bilan ishlash
+
+__1- qadam__
+Django - Virtual muhit yaratish
+- py -m venv myenv
+- myenv\Scripts\activate.bat
+- py -m pip install Django
+- django-admin --version
+- django-admin startproject myEmail
+- cd myEmail
+- py manage.py runserver
+- CTRL+C
+- py manage.py startapp myapp
+- mkdir templates
+- dir
+- py manage.py runserver
+- CTRL+C
+- code .
+>     INSTALLED_APPS = [
+>    'django.contrib.admin',
+>    'django.contrib.auth',
+>    'django.contrib.contenttypes',
+>    'django.contrib.sessions',
+>    'django.contrib.messages',
+>    'django.contrib.staticfiles',
+>    'myapp.apps.MyappConfig',
+>    ]
+>
+>     EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+>     EMAIL_HOST = 'smtp.gmail.com'
+>     EMAIL_HOST_USER = 'o'zinggizni_emailingiz@gmail.com'
+>     EMAIL_HOST_PASSWORD = 'XXXX XXXX XXXX XXXX' 
+>     EMAIL_PORT = 587
+>     EMAIL_USE_TLS = True
+
+__templates__ ga yangi post.html qo'shing
+>          <!DOCTYPE html>
+>          <html lang="en">
+>           <head>
+>             <meta charset="UTF-8">
+>             <meta name="viewport" content="width=device-width, initial-scale=1.0">
+>             <title>Document</title>
+>           </head>
+>           <body>
+>            <form action="" method="POST">
+>              {% csrf_token %}
+>              <input type="text" name="name" required>
+>              <input type="email" name="email" required>
+>              <textarea name="message" id="" cols="30" rows="10" required></textarea>
+>              <button type="submit"> bos</button>
+>             </form>
+>            </body>
+>          </html>
+
+__myEmail/urls.py__
+>      from django.contrib import admin
+>      from django.urls import path, include
+>
+>      urlpatterns = [
+>         path('admin/', admin.site.urls),
+>         path('',include('myapp.urls')),
+>      ]
+
+__myapp/urls.py__
+>      from django.urls import path
+>      from . import views
+>      app_name = 'myapp'
+>      urlpatterns= [
+>         path('',views.Post, name='index'),
+>      ]
+
+__myapp/views.py__
+>      from django.shortcuts import render, get_object_or_404
+>      from django.core.mail import send_mail
+>      from django.conf import settings
+>
+>      def Post(request):
+>         if request.method=='POST':
+>            message=request.POST['message']
+>           email=request.POST['email']
+>           name=request.POST['name']
+>           send_mail(
+>                'Izox yozish',
+>                 message,
+>                ' settings.EMAIL_HOST_USER',
+>                [email],
+>                fail_silently=False
+>               )
+>         context={}
+          return render(request, 'post.html', context)
