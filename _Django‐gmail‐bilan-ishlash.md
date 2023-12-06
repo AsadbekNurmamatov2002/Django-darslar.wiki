@@ -1,1 +1,1 @@
-# Django gmail bilan ishlash
+# Django email bolan ishlash
