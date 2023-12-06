@@ -106,5 +106,5 @@ __myapp/views.py__
 >                [email],
 >                fail_silently=False
 >               )
->         context={}
-          return render(request, 'post.html', context)
+>          context={}
+>          return render(request, 'post.html', context)
