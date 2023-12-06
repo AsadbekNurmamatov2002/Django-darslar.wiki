@@ -18,7 +18,7 @@ Django-darslar
 ![image](https://github.com/AsadbekNurmamatov2002/Django-darslar/assets/144318530/dffc4641-8b69-4556-80e0-287d9d8505bc)
 
 
-# Django-Email bilan ishlash
+# Django bilan elektron pochta xabarlarini yuboring
 
 __1- qadam__
 Django - Virtual muhit yaratish
@@ -53,6 +53,32 @@ Django - Virtual muhit yaratish
 >     EMAIL_PORT = 587
 >     EMAIL_USE_TLS = True
 
+- EMAIL_HOST: SMTP server xosti; sukut bo'yicha - localhost
+- EMAIL_PORT: SMTP porti; standart 25
+- EMAIL_HOST_USER: SMTP serveri uchun foydalanuvchi nomi
+- EMAIL_HOST_PASSWORD: SMTP serveri parol uchun
+- EMAIL_USE_TLS: Transport Layer Security (TLS) xavfsiz ulanishidan yuklash kerakmi
+- EMAIL_USE_SSL: yashirin TLS orqali ulanishdan yuborish kerakmi
+>        EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+
+- Agar siz SMTP serveridan foydalansangiz, settings.py fayliga sozlamani qoʻshish orqali Django- elektron pochta xabarlarini konsolga aytishingiz mumkin:
+
+Brauzeringizda https://myaccount.google.com/ manzilini oching. Chapdagi menyuda nuqtalik-ni bosing. Siz .. qilasiz
+ekranga qarang:
+![image](https://github.com/AsadbekNurmamatov2002/Django-darslar/assets/144318530/02a1104b-e248-41ec-a9e4-00ee3bb86922)
+Google-ga kirish bloki ostida Ilova parollarini bosing. Ilova parollarini ko'ra olmasangiz, u
+Hisobingiz uchun 2 bosqichli oʻrnatilmagan boʻlishi mumkin, hisobingiz tashkilot hisobi
+standart Gmail hisobi oʻrniga, yoki siz Google'ning ishga tushirilgan himoyasini yoqdingiz. Ishonch hosil qiling
+standart Gmail hisob qaydnomasidan yordam va Google hisobingiz uchun 2 bosqichli nazoratni faollashtirish. mumkin
+qoʻshimcha maʼlumotni https://support.google.com/accounts/answer/185833 sahifasidan oling.
+Ilova parollarini bosganingizda, siz ekranni ko'rasiz:
+![image](https://github.com/AsadbekNurmamatov2002/Django-darslar/assets/144318530/4e9913df-0ea2-41de-89ed-d1454fde645b)
+Ilovani sozlash ochiladigan ro'yxatida Boshqa-ni tanlash.
+Keyin, Blog nomini kiriting va tuzatishni GENERATE bosing:
+![image](https://github.com/AsadbekNurmamatov2002/Django-darslar/assets/144318530/124c846a-bd53-4796-b508-79bd3efc6d32)
+sizga endi gneratsiya qilib berdi passwordni
+![image](https://github.com/AsadbekNurmamatov2002/Django-darslar/assets/144318530/df9c2241-a3bb-4b68-b42f-e5c90ad834d5)
+EMAIL_HOST_PASSWORD='XXXX XXXX XXXX XXXX' - X yozilgan joyga password ni qo'shing
 __templates__ ga yangi post.html qo'shing
 >          <!DOCTYPE html>
 >          <html lang="en">
