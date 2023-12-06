@@ -16,3 +16,6 @@ Django-darslar
 ![image](https://github.com/AsadbekNurmamatov2002/Django-darslar/assets/144318530/9c17c9e3-a1e0-4504-bf3f-810536955fa8)
 ![image](https://github.com/AsadbekNurmamatov2002/Django-darslar/assets/144318530/fad0c302-d9ad-4594-a835-55f9e17c1faf)
 ![image](https://github.com/AsadbekNurmamatov2002/Django-darslar/assets/144318530/dffc4641-8b69-4556-80e0-287d9d8505bc)
+
+
+# Django-Email bilan ishlash
